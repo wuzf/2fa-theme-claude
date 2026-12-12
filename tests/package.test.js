@@ -32,7 +32,7 @@ test("release contains exact inventory, complete notices and no development shel
   assert.equal(manifest.kind, "app");
   assert.equal(manifest.sdkApiVersion, 1);
   assert.equal(manifest.id, "claude-for-2fa");
-  assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.version, "1.0.1");
   const publicFile = manifest.files.find(
     ({ path }) => path === "public-appearance.json",
   );

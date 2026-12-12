@@ -4,7 +4,7 @@ export const theme = {
   sdkApiVersion: 1,
   id: "claude-for-2fa",
   name: "Claude",
-  version: "1.0.0",
+  version: "1.0.1",
   minHostVersion: "1.13.1",
   author: "2FA Theme Contributors",
   description:

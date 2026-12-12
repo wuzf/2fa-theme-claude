@@ -153,6 +153,14 @@
   color: var(--claude-muted);
   font: italic 400 15px/1.4 var(--claude-display);
 }
+.claude-theme[lang^="zh"] .claude-group-title,
+.claude-theme[lang^="ja"] .claude-group-title,
+.claude-theme[lang^="ko"] .claude-group-title,
+[lang^="zh"] .claude-theme .claude-group-title,
+[lang^="ja"] .claude-theme .claude-group-title,
+[lang^="ko"] .claude-theme .claude-group-title {
+  font-style: normal;
+}
 .claude-theme .claude-account-grid {
   display: block;
 }

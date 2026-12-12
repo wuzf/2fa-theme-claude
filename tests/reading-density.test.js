@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { mount } from "../src/theme.js";
 import { createSyntheticSdk } from "../dev/synthetic-sdk.js";
 
-async function fixture(t, { settings = {}, width = 1440 } = {}) {
+async function fixture(t, { settings = {}, width = 1440, language } = {}) {
   const window = new Window({
     url: "https://claude.test/",
     width,
@@ -22,6 +22,7 @@ async function fixture(t, { settings = {}, width = 1440 } = {}) {
   const root = window.document.createElement("div");
   window.document.body.append(root);
   const mock = createSyntheticSdk();
+  if (language) mock.state.preferences.resolvedLanguage = language;
   mock.emit();
   const app = mount({ root, sdk: mock.sdk, appearance: { settings } });
   t.after(async () => {
@@ -83,4 +84,17 @@ test("on narrow screens only the search row stays pinned", async (t) => {
   );
   const desktop = await fixture(t, { width: 1440 });
   assert.equal(desktop.style(".claude-topbar").top, "0px");
+});
+
+test("CJK typography avoids SimSun fallback and synthetic oblique group titles", async (t) => {
+  const en = await fixture(t);
+  const tokensCss = await readFile(
+    new URL("../src/styles/tokens.css", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(tokensCss, /\bSimSun\b/i);
+  assert.equal(en.style(".claude-group-title").fontStyle, "italic");
+
+  const zh = await fixture(t, { language: "zh-CN" });
+  assert.equal(zh.style(".claude-group-title").fontStyle, "normal");
 });
